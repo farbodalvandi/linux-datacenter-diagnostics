@@ -67,6 +67,26 @@ Arguments:
 
 If `journalctl` is unavailable, the script falls back to `dmesg`. The dmesg ring buffer may not cover the requested time window.
 
+### 3. HPE iLO diagnostics
+
+[`scripts/hpe_ilo_diag.py`](scripts/hpe_ilo_diag.py) uses Redfish to report server and chassis health, fans, temperatures, power supplies, firmware inventory and recent Integrated Management Log (IML) events.
+
+```bash
+python3 scripts/hpe_ilo_diag.py ilo.example.com -u monitor -o ilo-report.json
+```
+
+Use `--log-limit 25` to keep the 25 most recent IML entries, or `--log-limit 0` to skip IML.
+
+### 4. Dell PowerStore diagnostics
+
+[`scripts/dell_powerstore_diag.py`](scripts/dell_powerstore_diag.py) reports appliances, hardware components and active alerts. It also lists volumes and their mappings to hosts or host groups, including volume WWNs and LUN IDs.
+
+```bash
+python3 scripts/dell_powerstore_diag.py powerstore.example.com -u monitor -o powerstore-report.json
+```
+
+Use `--health-only` for hardware and alerts. Both Python tools use the standard library, prompt for the device password, verify HTTPS certificates, and accept `--ca-file` for an internal CA. Use `--help` for automation and output options. Both have been tested against simulated HTTPS APIs. Live equipment validation is pending.
+
 ## Optional tools
 
 Depending on the script and the sections required:
